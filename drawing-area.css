@@ -1,0 +1,46 @@
+.drawing-area {
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: #eae6f4;
+}
+
+.board {
+  position: relative;
+  width: min(100%, 30rem);
+  box-shadow: 0 0 0 1px #aaa2ba;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background: white;
+  image-rendering: pixelated;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.board::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(to right, #31274725 1px, transparent 1px),
+                    linear-gradient(to bottom, #31274725 1px, transparent 1px);
+  background-size: var(--cell-size) var(--cell-size);
+}
+
+.cursor {
+  display: none;
+  position: absolute;
+  top: var(--cursor-top, 0);
+  left: var(--cursor-left, 0);
+  width: var(--cell-size);
+  height: var(--cell-size);
+  box-shadow: inset 0 0 0 2px #211d32, inset 0 0 0 4px white;
+  pointer-events: none;
+  z-index: 1;
+}
+
+canvas:focus-visible + .cursor { display: block; }

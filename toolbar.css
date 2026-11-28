@@ -1,0 +1,47 @@
+.toolbar,
+.tools,
+.color-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toolbar {
+  flex-wrap: wrap;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.toolbar > button:last-child { margin-inline-start: auto; }
+
+button,
+.color-control {
+  min-height: 2.5rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: white;
+  color: inherit;
+  font: 600 0.875rem system-ui, sans-serif;
+}
+
+button:not(:disabled),
+input[type="color"] { cursor: pointer; }
+
+button:not(:disabled):hover { background: #f3efff; }
+
+button[aria-pressed="true"] {
+  color: var(--accent);
+  background: #ede7ff;
+  border-color: #c3b4ff;
+}
+
+button:disabled { color: #827b90; }
+
+input[type="color"] {
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}

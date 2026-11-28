@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pixel Editor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="toolbar.css">
+    <link rel="stylesheet" href="drawing-area.css">
+    <script src="canvas.js" defer></script>
+    <script src="geometry.js" defer></script>
+    <script src="pointer.js" defer></script>
+    <script src="keyboard.js" defer></script>
+    <script src="editor.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Pixel Editor</h1>
+        <span class="dimensions">16 × 16</span>
+      </header>
+
+      <div class="workspace">
+        <div class="toolbar">
+          <div class="tools" role="group" aria-label="Drawing tools">
+            <button type="button" data-tool="pencil" aria-pressed="true">Pencil</button>
+            <button type="button" data-tool="eraser" aria-pressed="false">Eraser</button>
+          </div>
+          <label class="color-control">Color <input type="color" id="color" value="#6650d8"></label>
+          <button type="button" id="clear" disabled>Clear</button>
+        </div>
+
+        <div class="drawing-area">
+          <div class="board">
+            <canvas id="art" width="16" height="16" tabindex="0" aria-label="Pixel canvas" aria-describedby="drawing-help">
+              Your browser needs canvas support to draw.
+            </canvas>
+            <div class="cursor" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <p id="drawing-help">Click or drag to draw. With the canvas focused, use the arrow keys and Space.</p>
+    </main>
+  </body>
+</html>
