@@ -3,7 +3,7 @@
   font-family: system-ui, sans-serif;
   color: #211d32;
   min-height: 100vh;
-  background: #f3f1fa url("back.jpg") center / cover no-repeat;
+  background: linear-gradient(145deg, #ffc9db, #e5d3fb 55%, #c4dafa);
   --accent: #533bb7;
   --border: #dcd6ea;
 }
